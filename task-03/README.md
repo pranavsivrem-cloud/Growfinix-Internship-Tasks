@@ -13,5 +13,6 @@ This project uses a private S3 bucket to store a sample video. An enabled lifecy
 ## Evidence
 
 - [Enabled lifecycle rule](s3-lifecycle-enabled.png)
+- [Captioned demo with instrumental music](Growfinix-Task-3-Demo-Music.mp4)
 
 The console confirmed the configuration and Day 30 schedule. The actual storage class transition is pending.
