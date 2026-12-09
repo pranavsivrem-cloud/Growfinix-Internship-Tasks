@@ -1,0 +1,43 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LaunchSmallTestInstances",
+      "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws:ec2:ap-southeast-2:*:instance/*",
+      "Condition": {
+        "StringEquals": {"ec2:InstanceType": "t3.micro"}
+      }
+    },
+    {
+      "Sid": "UseLaunchResourcesInSydney",
+      "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": [
+        "arn:aws:ec2:ap-southeast-2::image/*",
+        "arn:aws:ec2:ap-southeast-2:*:subnet/*",
+        "arn:aws:ec2:ap-southeast-2:*:security-group/*",
+        "arn:aws:ec2:ap-southeast-2:*:network-interface/*",
+        "arn:aws:ec2:ap-southeast-2:*:volume/*",
+        "arn:aws:ec2:ap-southeast-2:*:key-pair/*"
+      ]
+    },
+    {
+      "Sid": "DiscoverLaunchResources",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeImages",
+        "ec2:DescribeInstances",
+        "ec2:DescribeKeyPairs",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeVpcs"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {"aws:RequestedRegion": "ap-southeast-2"}
+      }
+    }
+  ]
+}

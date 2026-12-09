@@ -1,0 +1,11 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadInvoices",
+      "Effect": "Allow",
+      "Action": ["invoicing:ListInvoiceSummaries", "invoicing:GetInvoicePDF"],
+      "Resource": "*"
+    }
+  ]
+}
