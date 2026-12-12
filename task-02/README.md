@@ -2,7 +2,7 @@
 
 [Watch the 27-second demo](Growfinix-Task-2-Demo.mp4).
 
-These draft policies are for an isolated mock company lab. They have been checked for valid JSON. The CloudShell simulation results are recorded below. The full EC2 launch simulation and live group deployment are pending. The current AWS project blocks IAM group creation.
+These draft policies are for an isolated mock company lab. They have been checked for valid JSON. The CloudShell simulation results are recorded below. The current AWS project blocks live IAM group deployment.
 
 | Action | Developers | Billing | Auditors |
 |---|---|---|---|
@@ -26,10 +26,11 @@ Before attaching the drafts in a real lab, narrow the developer launch inputs to
 | Auditors | ec2:DescribeSecurityGroups | allowed |
 | Auditors | ec2:AuthorizeSecurityGroupIngress | implicitDeny |
 | Auditors | invoicing:ListInvoiceSummaries | implicitDeny |
-| Developers | ec2:RunInstances for a Sydney t3.micro instance ARN | allowed |
+| Developers | ec2:RunInstances for Sydney t3.micro with supporting resources | allowed |
+| Developers | ec2:RunInstances for Sydney t3.large with the same supporting resources | implicitDeny |
 | Developers | invoicing:ListInvoiceSummaries | implicitDeny |
 
-The Developers run evaluated the sample instance ARN. Supporting launch resources have yet to be tested together. The simulation did not create servers or grant users access.
+The [Developer launch verification script](verify-developer-launch.sh) evaluated example Sydney ARNs for the instance, AMI, subnet, security group, network interface, volume, and key pair. The simulator allowed all seven resources for `t3.micro` and denied the overall launch for `t3.large` because the instance ARN failed the instance-type condition. The simulation did not create servers or grant users access.
 
 ## Run the local IAM demo
 
