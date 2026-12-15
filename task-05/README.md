@@ -10,13 +10,13 @@ spending.
 
 | Item | Setting | Evidence |
 |---|---|---|
-| AWS Budget | Monthly cost budget, $10.00 | [01-budget-overview.png](screenshots/01-budget-overview.png) |
-| Alert 1 | Actual cost > $8.50 (85%) → email | [02-alert-thresholds.png](screenshots/02-alert-thresholds.png) |
-| Alert 2 | Actual cost > $10.00 (100%) → email | [02-alert-thresholds.png](screenshots/02-alert-thresholds.png) |
-| Alert 3 | Forecasted cost > $10.00 (100%) → email | [02-alert-thresholds.png](screenshots/02-alert-thresholds.png) |
-| Email recipient | Verified | [03-recipient-verified.png](screenshots/03-recipient-verified.png) |
-| Project spend limit | $20/month; AWS pauses the project when reached | [04-project-spend-limit.png](screenshots/04-project-spend-limit.png) |
-| CloudWatch billing alarm | Not configured — console requires advanced features | [05-cloudwatch-billing-restriction.png](screenshots/05-cloudwatch-billing-restriction.png) |
+| AWS Budget | Monthly cost budget, $10.00 | [01-budget-and-verified-email.png](screenshots/01-budget-and-verified-email.png) |
+| Alert 1 | Actual cost > $8.50 (85%) → email | [02-budget-alert-thresholds.png](screenshots/02-budget-alert-thresholds.png) |
+| Alert 2 | Actual cost > $10.00 (100%) → email | [02-budget-alert-thresholds.png](screenshots/02-budget-alert-thresholds.png) |
+| Alert 3 | Forecasted cost > $10.00 (100%) → email | [02-budget-alert-thresholds.png](screenshots/02-budget-alert-thresholds.png) |
+| Email recipient | Verified | [01-budget-and-verified-email.png](screenshots/01-budget-and-verified-email.png) |
+| Project spend limit | $20/month; AWS pauses the project when reached | Screenshot not included |
+| CloudWatch billing alarm | Not configured — billing preferences are unavailable, so no billing metric exists | [03-billing-preferences-restriction.png](screenshots/03-billing-preferences-restriction.png), [04-cloudwatch-billing-metric-missing.png](screenshots/04-cloudwatch-billing-metric-missing.png) |
 
 ## How the alerts work
 
@@ -60,18 +60,26 @@ If the program provides an account where billing alerts can be enabled, I would:
 
 ## Screenshots
 
-The evidence is in [`screenshots/`](screenshots/). The account ID, email address,
-Builder ID, and payment details are hidden.
+The evidence is in [`screenshots/`](screenshots/). The account ID, email address and
+account name are hidden.
+
+| File | Shows |
+|---|---|
+| [01-budget-and-verified-email.png](screenshots/01-budget-and-verified-email.png) | `growfinix-task5-monthly-budget`: $10.00 monthly cost budget, healthy, 1/1 email recipient verified with 3 alerts |
+| [02-budget-alert-thresholds.png](screenshots/02-budget-alert-thresholds.png) | The 3 alerts: actual > 85% ($8.50), actual > 100% ($10.00), forecasted > 100% ($10.00), none exceeded |
+| [03-billing-preferences-restriction.png](screenshots/03-billing-preferences-restriction.png) | Billing preferences page: "This feature is only available in enterprise AWS", so **Receive CloudWatch Billing Alerts** cannot be turned on |
+| [04-cloudwatch-billing-metric-missing.png](screenshots/04-cloudwatch-billing-metric-missing.png) | CloudWatch metrics in US East (N. Virginia): only CloudFront and Usage namespaces, no `AWS/Billing` metric to alarm on |
+
+The $20 project spend-limit screenshot is not included.
 
 ```
 task-05/
 ├── README.md
 └── screenshots/
-    ├── 01-budget-overview.png
-    ├── 02-alert-thresholds.png
-    ├── 03-recipient-verified.png
-    ├── 04-project-spend-limit.png
-    └── 05-cloudwatch-billing-restriction.png
+    ├── 01-budget-and-verified-email.png
+    ├── 02-budget-alert-thresholds.png
+    ├── 03-billing-preferences-restriction.png
+    └── 04-cloudwatch-billing-metric-missing.png
 ```
 
 ## References
