@@ -1,8 +1,10 @@
 # Task 2 — AWS IAM permissions
 
-[Watch the 27-second demo](Growfinix-Task-2-Demo.mp4).
+[Watch the 54-second results video](Growfinix-Task-2-LinkedIn.mp4), or the [earlier 27-second demo](Growfinix-Task-2-Demo.mp4).
 
-These draft policies are for an isolated mock company lab. They have been checked for valid JSON. The CloudShell simulation results are recorded below. AWS refused to create the groups in this account, as described in [Group creation result](#group-creation-result).
+**Status:** The three policies work on live IAM roles, and all 15 role checks matched the table below. The IAM groups the task asks for were **not created**, because [AWS blocks them in this account](#group-creation-result). The [roles stand in for the groups](#roles-standing-in-for-the-groups).
+
+The policies are written for an isolated mock company lab.
 
 | Action | Developers | Billing | Auditors |
 |---|---|---|---|
@@ -58,11 +60,11 @@ The roles were deployed and assumed in Sydney on 22 December 2026.
 | Launch `t3.large` (dry run) | Denied | Denied | Denied |
 | Describe security groups | Allowed | Denied | Allowed |
 | Open a port (dry run) | Denied | Denied | Denied |
-| List invoices | Denied | Not confirmed yet | Denied |
+| List invoices | Denied | Allowed | Denied |
 
-AWS gave the same reason for every denial: no policy on the role allows the action. The account's own access passed the four EC2 checks, so those denials come from the role policies and not from an account-wide block.
+AWS gave the same reason for every denial: no policy on the role allows the action. The account's own access passed all five checks, so the denials come from the role policies and not from an account-wide block.
 
-The Billing invoice check returned a validation error because the first version of the script did not send a billing period. The script now sends one, and this check needs a rerun.
+All 15 role checks matched the expected results. The first run could not confirm the Billing invoice check because the script did not send a billing period. That was fixed, and the complete set passed on the second run.
 
 From this folder in CloudShell:
 
