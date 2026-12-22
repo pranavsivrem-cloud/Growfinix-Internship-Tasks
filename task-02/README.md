@@ -48,7 +48,21 @@ A service control policy sets limits for a whole AWS account, and an explicit de
 
 The [roles template](iam-roles.template.json) puts the same three policies on three IAM roles. These are not the IAM groups the task asked for. A group gives its permissions to member users, while a role is assumed for a limited time. The roles are a way to test the policies with real AWS requests, because AWS documents that this account type can create roles for programmatic use.
 
-**Status: not yet run in AWS.** The template passes `cfn-lint`, and results will be added here after the live run.
+### Results observed in AWS
+
+The roles were deployed and assumed in Sydney on 22 December 2026.
+
+| Check | Developers | Billing | Auditors |
+|---|---|---|---|
+| Launch `t3.micro` (dry run) | Allowed | Denied | Denied |
+| Launch `t3.large` (dry run) | Denied | Denied | Denied |
+| Describe security groups | Allowed | Denied | Allowed |
+| Open a port (dry run) | Denied | Denied | Denied |
+| List invoices | Denied | Not confirmed yet | Denied |
+
+AWS gave the same reason for every denial: no policy on the role allows the action. The account's own access passed the four EC2 checks, so those denials come from the role policies and not from an account-wide block.
+
+The Billing invoice check returned a validation error because the first version of the script did not send a billing period. The script now sends one, and this check needs a rerun.
 
 From this folder in CloudShell:
 

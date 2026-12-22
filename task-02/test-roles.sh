@@ -85,8 +85,10 @@ open_port() {
     --protocol tcp --port 443 --cidr 10.42.0.0/24
 }
 list_invoices() {
+  # AWS requires a billing period when listing by account ID.
   aws invoicing list-invoice-summaries --region us-east-1 --max-items 1 \
-    --selector "ResourceType=ACCOUNT_ID,Value=$account"
+    --selector "ResourceType=ACCOUNT_ID,Value=$account" \
+    --filter "BillingPeriod={Month=$(date -u +%-m),Year=$(date -u +%Y)}"
 }
 
 run_checks() { # name, then expected: t3.micro t3.large describe open-port invoices
@@ -120,10 +122,12 @@ assume() {
 
 if [ "${1:-}" = cleanup ]; then cleanup; exit; fi
 
-echo "Group attempt ($groups_stack)"
-failed_events "$groups_stack"
+if aws cloudformation describe-stacks --stack-name "$groups_stack" >/dev/null 2>&1; then
+  echo "Group attempt ($groups_stack)"
+  failed_events "$groups_stack"
+  echo
+fi
 
-echo
 echo "Deploying $roles_stack"
 if ! aws cloudformation deploy --stack-name "$roles_stack" --template-file "$template" \
   --capabilities CAPABILITY_NAMED_IAM --no-fail-on-empty-changeset 2>&1 | redact; then
