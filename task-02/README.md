@@ -54,6 +54,10 @@ The [roles template](iam-roles.template.json) puts the same three policies on th
 
 The roles were deployed and assumed in Sydney on 22 December 2026.
 
+![IAM console listing the Growfinix-Auditors, Growfinix-Billing and Growfinix-Developers roles](screenshots/iam-roles-console.png)
+
+The account ID is covered. The last activity column was still empty, likely because IAM reports role use with a delay.
+
 | Check | Developers | Billing | Auditors |
 |---|---|---|---|
 | Launch `t3.micro` (dry run) | Allowed | Denied | Denied |
